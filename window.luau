@@ -45,8 +45,23 @@ local function install(cx)
 	if not ok then cx:toast("error", "PULSE skin could not install its themes", tostring(err)) end
 end
 
+-- Puts the four widgets in the bar once; removing them afterwards (palette › Edit widgets…) sticks.
+local function place(cx)
+	if tern.kv.get("placed") then return end
+	local bar = cx.settings:get("widgets") or {}
+	local have = {}
+	for _, w in bar do have[w.id] = true end
+	for _, id in { "amber", "lcars", "neon", "off" } do
+		if not have["pulse-skin/" .. id] then table.insert(bar, { id = "pulse-skin/" .. id }) end
+	end
+	cx.settings:set("widgets", bar)
+	tern.kv.set("placed", true)
+end
+
 local function sync(cx)
 	install(cx)
+	local ok, err = pcall(place, cx)
+	if not ok then tern.log.warn("PULSE skin could not place its toggle: " .. tostring(err)) end
 	local name = cx.settings:get("theme_dark")
 	local css = skins[name]
 	if not css and name then tern.kv.set("previous-theme", name) end
@@ -69,19 +84,20 @@ tern.command({ id = "off", title = "PULSE skin: Off", icon = "palette", run = fu
 	use(cx, tern.kv.get("previous-theme") or FALLBACK)
 end })
 
--- The toggle lives in the status line (the only clickable chrome plugins get); the skin's CSS pins it into the top bar.
-tern.chrome.status(function()
-	local segs = {}
-	for _, c in CHOICES do
-		table.insert(segs, {
-			text = c.label,
-			tone = applied == c.theme and "accent" or "muted",
-			command = "plugin.pulse-skin." .. c.id,
-		})
-	end
-	table.insert(segs, { text = "OFF", tone = applied and "muted" or "accent", command = "plugin.pulse-skin.off" })
-	return segs
-end)
+-- The toggle: one bar widget per choice, since Tern 0.9.17 folds every status segment into one "Plugin segments"
+-- button whose click opens a menu. The skin's CSS pins the four widgets into the top bar.
+local function choice(c)
+	tern.chrome.widget(c.id, {
+		name = "PULSE " .. c.label,
+		description = "Switch to the PULSE " .. c.label .. " skin",
+		render = function()
+			local on = if c.theme then applied == c.theme else not applied
+			return { text = c.label, tone = if on then "accent" else "muted", title = "PULSE skin: " .. c.label, command = "plugin.pulse-skin." .. c.id }
+		end,
+	})
+end
+for _, c in CHOICES do choice(c) end
+choice({ id = "off", label = "OFF" })
 
 local function tick(cx)
 	if cx then sync(cx) end

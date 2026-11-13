@@ -18,12 +18,13 @@
 }
 #widgetbar::after { top: auto !important; height: var(--pk-sl-h) !important; }
 
-#widgetbar .wg-seg[data-plugin='pulse-skin'] {
+#widgetbar .wg[data-widget^='pulse-skin/'] {
 	position: fixed;
 	top: 10px;
 	right: calc(217px + 3 * 56px);
 	width: 54px;
 	height: 22px;
+	padding: 0;
 	justify-content: center;
 	font: 600 10.5px var(--mono);
 	letter-spacing: 0.08em;
@@ -33,14 +34,11 @@
 	border-radius: var(--r-chip);
 	cursor: pointer;
 }
-#widgetbar .wg-seg[data-plugin='pulse-skin'] + .wg-seg[data-plugin='pulse-skin'] { right: calc(217px + 2 * 56px); }
-#widgetbar .wg-seg[data-plugin='pulse-skin'] + .wg-seg[data-plugin='pulse-skin'] + .wg-seg[data-plugin='pulse-skin'] { right: calc(217px + 56px); }
-#widgetbar .wg-seg[data-plugin='pulse-skin'] + .wg-seg[data-plugin='pulse-skin'] + .wg-seg[data-plugin='pulse-skin'] + .wg-seg[data-plugin='pulse-skin'] { right: 217px; }
-#widgetbar .wg-seg[data-plugin='pulse-skin']:hover { color: var(--t1); box-shadow: inset 0 0 0 1px var(--accent); }
-/* The widget bar's segments draw a tone dot and cap the text; the toggle's label needs the whole tile. */
-#widgetbar .wg-seg[data-plugin='pulse-skin'] .wg-status-dot { display: none; }
-#widgetbar .wg-seg[data-plugin='pulse-skin'] .wg-status-text { max-width: none; overflow: visible; }
-#widgetbar .wg-seg[data-plugin='pulse-skin'][data-tone='accent'] {
+#widgetbar .wg[data-widget='pulse-skin/lcars'] { right: calc(217px + 2 * 56px); }
+#widgetbar .wg[data-widget='pulse-skin/neon'] { right: calc(217px + 56px); }
+#widgetbar .wg[data-widget='pulse-skin/off'] { right: 217px; }
+#widgetbar .wg[data-widget^='pulse-skin/']:hover { color: var(--t1); box-shadow: inset 0 0 0 1px var(--accent); }
+#widgetbar .wg[data-widget^='pulse-skin/'][data-tone='accent'] {
 	color: var(--grad-ink);
 	background: var(--accent);
 	box-shadow: none;

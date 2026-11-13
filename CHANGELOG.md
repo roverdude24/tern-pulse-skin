@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Fix for Tern 0.9.17+: the skin toggle and the bottom bar's fill follow Tern's new widget bar (`#widgetbar .wg-seg`, was `#statusline .sl-plugin`). Before, the toggle fell back into the bottom bar and the skins left the bar unstyled.
+- Fix for Tern 0.9.17+: the skin toggle works again. Tern now folds all plugin status segments into one "Plugin segments" button that opens a menu, so clicking AMBER/LCARS/NEON/OFF did nothing. The toggle is now four widget-bar widgets (`pulse-skin/amber`, `/lcars`, `/neon`, `/off`), added to the bar on first start and pinned into the top bar by the skin's CSS. The bottom bar's fill follows the new `#widgetbar`.
 
 ## 0.1.0
 

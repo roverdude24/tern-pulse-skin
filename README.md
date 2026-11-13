@@ -28,7 +28,7 @@ OFF goes back to the last non-PULSE dark theme you used. Keep Tern's Appearance 
 
 ## Limits
 
-- Tern gives plugins no top-bar slot. The toggle is a status-line item drawn in the top bar, at fixed offsets that suit the Tiles and Float layouts. In the Rail layout it can sit in the wrong place, and with the status bar turned off it is hidden (the palette commands still work).
+- Tern gives plugins no top-bar slot. The toggle is four widget-bar widgets (`pulse-skin/amber`, `/lcars`, `/neon`, `/off`, added on first start; needs Tern 0.9.17 or later) drawn in the top bar, at fixed offsets that suit the Tiles and Float layouts. In the Rail layout they can sit in the wrong place, and with the widget bar turned off or the widgets removed (palette › Edit widgets…) they are hidden (the palette commands still work).
 - Tern's renderer has no `text-shadow`, so the design's text glow is left out.
 - Colours a plugin hard-codes, such as Roost's folder badges, stay as they are.
 

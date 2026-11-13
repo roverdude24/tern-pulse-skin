@@ -37,8 +37,8 @@ body{background:var(--pk-bg-window)}
 #tabbar .icon-btn{color:var(--pk-tx-3)}
 
 /* Status bar */
-/* toggle.css stretches the footer over the whole window (click-through), so its fill is a bottom strip, not a background. */
-#statusline{--pk-sl-bg:var(--pk-bg-sunken);background:linear-gradient(to top,var(--pk-sl-bg) var(--pk-sl-h),var(--pk-line) var(--pk-sl-h) calc(var(--pk-sl-h) + 1px),transparent calc(var(--pk-sl-h) + 1px));color:var(--pk-tx-3);font-family:var(--pk-f-ui);font-size:11px}
+/* toggle.css stretches the widget bar over the whole window (click-through), so its fill is a bottom strip, not a background. */
+#widgetbar{--pk-sl-bg:var(--pk-bg-sunken);background:linear-gradient(to top,var(--pk-sl-bg) var(--pk-sl-h),var(--pk-line) var(--pk-sl-h) calc(var(--pk-sl-h) + 1px),transparent calc(var(--pk-sl-h) + 1px))!important;color:var(--pk-tx-3);font-family:var(--pk-f-ui);font-size:11px}
 
 /* Panes: the design's panel: flat, 1 px edge, labelled header with a rule. */
 .tn-stage .tn-pane{background:var(--pk-bg-panel)}
@@ -176,7 +176,7 @@ return {
 }]==] .. common .. [==[
 /* Amber Phosphor: square everything, scanlines on the bars, crosses at panel corners, checker label bar. */
 *{border-radius:0!important}
-#tabbar::after,#statusline::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+#tabbar::after,#widgetbar::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
 .tn-stage .tn-pane::after{--c:var(--pk-tx-3);box-shadow:inset 0 0 0 1px var(--pk-panel-edge);background:
 linear-gradient(var(--c),var(--c)) 0 4px/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) 4px 0/1px 9px no-repeat,
 linear-gradient(var(--c),var(--c)) 100% 4px/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) calc(100% - 4px) 0/1px 9px no-repeat,
@@ -306,7 +306,7 @@ var(--pk-peri) calc(60% + 4px) 82%,transparent 82% calc(82% + 4px),var(--pk-salm
 .tn-head::after{content:"";position:absolute;left:0;top:7px;bottom:7px;width:6px;border-radius:6px 0 0 6px;background:var(--pk-hdr-cap);pointer-events:none}
 .tn-stage .tn-pane{border-radius:12px}
 .tn-head .tn-title{font-weight:600}
-#statusline{--pk-sl-bg:var(--pk-bg-window)}
+#widgetbar{--pk-sl-bg:var(--pk-bg-window)}
 ]==],
 	["dark-pulse-neon"] = [==[html,html.glass,html.clear,html.solid{
 --pk-bg-window:#03070F;
@@ -421,7 +421,7 @@ var(--pk-peri) calc(60% + 4px) 82%,transparent 82% calc(82% + 4px),var(--pk-salm
 }]==] .. common .. [==[
 /* Neon Command: square everything, scanlines on bars and panels, cyan corner brackets. */
 *{border-radius:0!important}
-#tabbar::after,#statusline::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0 1px,transparent 1px 3px)}
+#tabbar::after,#widgetbar::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0 1px,transparent 1px 3px)}
 .tn-stage .tn-pane::after{--b:var(--pk-info);box-shadow:inset 0 0 0 1px var(--pk-panel-edge);background:
 linear-gradient(var(--b),var(--b)) 0 0/12px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 0/2px 12px no-repeat,
 linear-gradient(var(--b),var(--b)) 100% 0/12px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 0/2px 12px no-repeat,

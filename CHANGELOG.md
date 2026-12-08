@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
+
+- Media stays clean: web blocks and file blocks showing a picture or animation get no frame, corner marks or scanlines painted over them (a web block under any overlay showed a blurred snapshot instead of the live page).
+- NEON keeps its scanlines on the top and bottom bars only, so video and pictures played inside terminals (the video-block plugin, omp's inline media) show without stripes.
+- Fix for Tern 0.9.45: the AMBER/LCARS/NEON/OFF toggle moved left so OFF no longer covers the new Files button.
 
 ## 0.1.1
 

@@ -44,6 +44,9 @@ body{background:var(--pk-bg-window)}
 .tn-stage .tn-pane{background:var(--pk-bg-panel)}
 .tn-stage .tn-pane::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:60;box-shadow:inset 0 0 0 1px var(--pk-panel-edge)}
 .tn-stage .tn-pane.on::after{box-shadow:inset 0 0 0 1px var(--pk-line-strong)}
+/* Media stays clean: a web block's page is a native view (anything painted over it makes Tern show a blurred snapshot),
+   and a file block showing a picture or animation gets no frame, corner marks or scanlines over it. */
+.tn-stage .tn-pane:is(.web,:has(.ed-img,.ed-anim))::after{display:none}
 .tn-head{height:32px;background:var(--pk-hdr-bg);box-shadow:inset 0 calc(-1 * var(--pk-hdr-rule-w)) 0 var(--pk-hdr-rule);padding-left:14px;color:var(--pk-tx-3)}
 .tn-head .tn-title{font-family:var(--pk-f-label);text-transform:var(--pk-lbl-case);letter-spacing:var(--pk-lbl-track);font-weight:var(--pk-fw-label);font-size:11.5px;color:var(--pk-tx-3)}
 .tn-pane.on .tn-head .tn-title{color:var(--pk-hdr-tx)}
@@ -419,15 +422,15 @@ var(--pk-peri) calc(60% + 4px) 82%,transparent 82% calc(82% + 4px),var(--pk-salm
 --pk-d-scan-panel:block;
 --pk-d-flicker:block;
 }]==] .. common .. [==[
-/* Neon Command: square everything, scanlines on bars and panels, cyan corner brackets. */
+/* Neon Command: square everything, scanlines on the bars, cyan corner brackets. No scanlines over panes: video and
+   pictures play inside terminals (video-block, omp media) and CSS cannot tell those panes apart. */
 *{border-radius:0!important}
 #tabbar::after,#widgetbar::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0 1px,transparent 1px 3px)}
 .tn-stage .tn-pane::after{--b:var(--pk-info);box-shadow:inset 0 0 0 1px var(--pk-panel-edge);background:
 linear-gradient(var(--b),var(--b)) 0 0/12px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 0/2px 12px no-repeat,
 linear-gradient(var(--b),var(--b)) 100% 0/12px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 0/2px 12px no-repeat,
 linear-gradient(var(--b),var(--b)) 0 100%/12px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 100%/2px 12px no-repeat,
-linear-gradient(var(--b),var(--b)) 100% 100%/12px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 100%/2px 12px no-repeat,
-repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
+linear-gradient(var(--b),var(--b)) 100% 100%/12px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 100%/2px 12px no-repeat}
 .sf-button[data-variant='primary'],.sf-buttons > .sf-button[data-variant='primary']{box-shadow:0 0 10px rgba(60,255,143,.45)!important}
 ]==],
 }

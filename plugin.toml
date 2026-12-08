@@ -1,7 +1,7 @@
 schema = 1
 id = "pulse-skin"
 name = "PULSE skin"
-version = "0.1.2"
+version = "0.1.3"
 description = "Three full Tern skins (Amber Phosphor, LCARS Deck, Neon Command): fonts, shapes, tabs, panel headers and decoration across Tern and every plugin, with a top-bar toggle."
 icon = "palette"
 window = "window.luau"

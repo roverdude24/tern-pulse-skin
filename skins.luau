@@ -37,16 +37,15 @@ body{background:var(--pk-bg-window)}
 #tabbar .icon-btn{color:var(--pk-tx-3)}
 
 /* Status bar */
-/* toggle.css stretches the widget bar over the whole window (click-through), so its fill is a bottom strip, not a background. */
-#widgetbar{--pk-sl-bg:var(--pk-bg-sunken);background:linear-gradient(to top,var(--pk-sl-bg) var(--pk-sl-h),var(--pk-line) var(--pk-sl-h) calc(var(--pk-sl-h) + 1px),transparent calc(var(--pk-sl-h) + 1px))!important;color:var(--pk-tx-3);font-family:var(--pk-f-ui);font-size:11px}
+#widgetbar{--pk-sl-bg:var(--pk-bg-sunken);background:var(--pk-sl-bg)!important;box-shadow:inset 0 1px 0 var(--pk-line);color:var(--pk-tx-3);font-family:var(--pk-f-ui);font-size:11px}
 
 /* Panes: the design's panel: flat, 1 px edge, labelled header with a rule. */
 .tn-stage .tn-pane{background:var(--pk-bg-panel)}
 .tn-stage .tn-pane::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:60;box-shadow:inset 0 0 0 1px var(--pk-panel-edge)}
 .tn-stage .tn-pane.on::after{box-shadow:inset 0 0 0 1px var(--pk-line-strong)}
-/* Media stays clean: a web block's page is a native view (anything painted over it makes Tern show a blurred snapshot),
-   and a file block showing a picture or animation gets no frame, corner marks or scanlines over it. */
-.tn-stage .tn-pane:is(.web,:has(.ed-img,.ed-anim))::after{display:none}
+/* Media stays clean: a web block's page and a PDF are native views (anything painted over one makes Tern show a blurred
+   snapshot), and a file block showing a picture, animation or 3D model gets no frame, corner marks or scanlines over it. */
+.tn-stage .tn-pane:is(.web,:has(.ed-img,.ed-anim,.ed-mdl,.ed-ext))::after{display:none}
 .tn-head{height:32px;background:var(--pk-hdr-bg);box-shadow:inset 0 calc(-1 * var(--pk-hdr-rule-w)) 0 var(--pk-hdr-rule);padding-left:14px;color:var(--pk-tx-3)}
 .tn-head .tn-title{font-family:var(--pk-f-label);text-transform:var(--pk-lbl-case);letter-spacing:var(--pk-lbl-track);font-weight:var(--pk-fw-label);font-size:11.5px;color:var(--pk-tx-3)}
 .tn-pane.on .tn-head .tn-title{color:var(--pk-hdr-tx)}

@@ -20,7 +20,7 @@ On its first start the plugin copies its three themes into omp's themes folder (
 
 ## Use
 
-- **Top bar toggle:** click **AMBER**, **LCARS**, **NEON** or **OFF**, just left of Tern's tool buttons. The lit one is the current skin.
+- **Toggle:** click **AMBER**, **LCARS**, **NEON** or **OFF** in the bottom widget bar. The lit one is the current skin.
 - **Palette:** ⌘K, then `PULSE skin: Amber`, `LCARS`, `Neon` or `Off`.
 - **Theme picker:** choosing `dark-pulse-amber`, `dark-pulse-lcars` or `dark-pulse-neon` turns the matching skin on. Any other theme turns it off within 1.5 s.
 
@@ -28,7 +28,8 @@ OFF goes back to the last non-PULSE dark theme you used. Keep Tern's Appearance 
 
 ## Limits
 
-- Tern gives plugins no top-bar slot. The toggle is four widget-bar widgets (`pulse-skin/amber`, `/lcars`, `/neon`, `/off`, added on first start; needs Tern 0.9.17 or later) drawn in the top bar, at fixed offsets that suit the Tiles and Float layouts. In the Rail layout they can sit in the wrong place, and with the widget bar turned off or the widgets removed (palette › Edit widgets…) they are hidden (the palette commands still work).
+- The toggle is four widget-bar widgets (`pulse-skin/amber`, `/lcars`, `/neon`, `/off`, added on first start; needs Tern 0.9.17 or later). They stay in the bottom bar: Tern gives plugins no top-bar slot, and drawing them up there meant covering the whole window, which blurred PDFs and web pages. With the widget bar turned off or the widgets removed (palette › Edit widgets…) they are hidden (the palette commands still work).
+- Media is never decorated: web blocks and file blocks showing a picture, animation, PDF or 3D model get no frame, corner marks or scanlines, and no skin paints scanlines over terminal panes, where video and pictures can play.
 - Tern's renderer has no `text-shadow`, so the design's text glow is left out.
 - Colours a plugin hard-codes, such as Roost's folder badges, stay as they are.
 

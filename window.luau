@@ -85,7 +85,7 @@ tern.command({ id = "off", title = "PULSE skin: Off", icon = "palette", run = fu
 end })
 
 -- The toggle: one bar widget per choice, since Tern 0.9.17 folds every status segment into one "Plugin segments"
--- button whose click opens a menu. The skin's CSS pins the four widgets into the top bar.
+-- button whose click opens a menu. They sit in the bottom widget bar (toggle.css styles them).
 local function choice(c)
 	tern.chrome.widget(c.id, {
 		name = "PULSE " .. c.label,

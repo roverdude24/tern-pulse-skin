@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- PDFs and 3D models stay clean too: file blocks showing them get no frame, corner marks or scanlines.
+- PDFs and web pages no longer turn into a blurred snapshot. The cause was the toggle: drawing it in the top bar meant stretching the widget bar over the whole window. The AMBER/LCARS/NEON/OFF toggle now sits in the bottom widget bar.
+
 ## 0.1.2
 
 - Media stays clean: web blocks and file blocks showing a picture or animation get no frame, corner marks or scanlines painted over them (a web block under any overlay showed a blurred snapshot instead of the live page).

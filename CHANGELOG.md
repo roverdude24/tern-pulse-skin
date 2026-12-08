@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- AMBER replies stand apart: in an omp agent's answers, links are cyan with a dotted underline, inline code is green, and bold and headings are cream; list bullets are hot orange. Thinking and tool output stay amber. This overrides Tern's Markdown colors setting while AMBER is on.
+- AMBER's 16 terminal colours now have real hues (red, green, blue, magenta, cyan), so `ls`, `git diff` and omp in a plain terminal show distinct colours.
+
 ## 0.1.3
 
 - PDFs and 3D models stay clean too: file blocks showing them get no frame, corner marks or scanlines.

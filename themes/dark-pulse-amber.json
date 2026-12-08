@@ -29,7 +29,10 @@
     "diffAddBg": "#2A1C08",
     "diffDelBg": "#2E0E06",
     "diffAddTx": "#FFC870",
-    "diffDelTx": "#FF7A5C"
+    "diffDelTx": "#FF7A5C",
+    "link": "#5CD6FF",
+    "code": "#A8E06A",
+    "strong": "#FFE6B8"
   },
   "colors": {
     "accent": "accent",
@@ -55,10 +58,10 @@
     "toolText": "",
     "toolTitle": "",
     "toolOutput": "tx3",
-    "mdHeading": "accentTx",
-    "mdLink": "info",
+    "mdHeading": "strong",
+    "mdLink": "link",
     "mdLinkUrl": "tx4",
-    "mdCode": "synStr",
+    "mdCode": "code",
     "mdCodeBlock": "tx2",
     "mdCodeBlockBorder": "line",
     "mdQuote": "tx3",
@@ -68,7 +71,7 @@
     "toolDiffAdded": "diffAddTx",
     "toolDiffRemoved": "diffDelTx",
     "toolDiffContext": "tx4",
-    "link": "info",
+    "link": "link",
     "syntaxComment": "synCom",
     "syntaxKeyword": "synKw",
     "syntaxFunction": "synFn",
@@ -113,21 +116,21 @@
     "widget": "row",
     "ansi": [
       "#24180B",
-      "#FF5533",
+      "#FF4A3D",
+      "#A8E06A",
       "#FFC870",
-      "#FFD98A",
-      "#C27E3E",
-      "#FF7A1A",
+      "#6AAEFF",
+      "#E88AD8",
+      "#5CD6FF",
       "#E8C690",
-      "#E89848",
       "#9A642F",
-      "#FF7A5C",
-      "#FFD9A0",
+      "#FF7A6A",
+      "#C4F08A",
       "#FFE3B0",
-      "#E89848",
-      "#FF9A4A",
-      "#F2DDB0",
-      "#FFB45C"
+      "#9CC8FF",
+      "#F5A8E8",
+      "#9AE8FF",
+      "#FFE6B8"
     ]
   }
 }

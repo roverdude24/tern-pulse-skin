@@ -98,6 +98,9 @@ return {
 --pk-warning:#FFD98A;
 --pk-danger:#FF5533;
 --pk-info:#E8C690;
+--pk-md-link:#5CD6FF;
+--pk-md-code:#A8E06A;
+--pk-md-strong:#FFE6B8;
 --pk-tab-bg:transparent;
 --pk-tab-tx:var(--pk-tx-3);
 --pk-tab-on-bg:var(--pk-bg-panel);
@@ -185,6 +188,14 @@ linear-gradient(var(--c),var(--c)) 100% 4px/9px 1px no-repeat,linear-gradient(va
 linear-gradient(var(--c),var(--c)) 0 calc(100% - 4px)/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) 4px 100%/1px 9px no-repeat,
 linear-gradient(var(--c),var(--c)) 100% calc(100% - 4px)/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) calc(100% - 4px) 100%/1px 9px no-repeat}
 .tn-head::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;pointer-events:none;background:repeating-linear-gradient(45deg,var(--pk-tx) 0 1px,transparent 1px 2px)}
+/* Assistant replies, phosphor duo: cyan links, green inline code, cream bold and headings, hot-orange bullets.
+ Forced over Tern's Markdown colors setting, whose Plain default resets headings, code and bullets to the text colour. */
+[data-role^='omp.assistant'] > .sf-md{--omp-mdLink:var(--pk-md-link)!important;--omp-mdCode:var(--pk-md-code)!important;--omp-mdHeading:var(--pk-md-strong)!important;--omp-mdListBullet:var(--pk-accent)!important}
+[data-role^='omp.assistant'] > .sf-md .md :is(strong,h1,h2,h3,h4){color:var(--pk-md-strong)!important}
+[data-role^='omp.assistant'] > .sf-md .md :not(pre) > code{color:var(--pk-md-code)!important}
+[data-role^='omp.assistant'] > .sf-md .md ul:not(.tasks) > li::before{background:var(--pk-accent)!important}
+[data-role^='omp.assistant'] > .sf-md .md :is(a,.sf-link){color:var(--pk-md-link)!important;text-decoration:underline dotted var(--pk-md-link)!important}
+[data-role^='omp.assistant'] > .sf-md .md :is(a,.sf-link):hover{text-decoration:underline solid var(--pk-md-link)!important}
 ]==],
 	["dark-pulse-lcars"] = [==[html,html.glass,html.clear,html.solid{
 --pk-bg-window:#000000;

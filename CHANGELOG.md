@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5
+
+- Status pills in omp replies: `[[Done]]`, `[[Failed: 2 tests]]`, `[[Needs you]]` and the rest of the pi-emphasis vocabulary draw as coloured chips with icons, in all three skins. Needs omp's Extension Reply Renderers setting on; the first start installs the extension.
+- LCARS and NEON colour reply links, inline code, bold and headings too (LCARS: sky blue, lilac, gold; NEON: cyan, green, yellow).
+
 ## 0.1.4
 
 - AMBER replies stand apart: in an omp agent's answers, links are cyan with a dotted underline, inline code is green, and bold and headings are cream; list bullets are hot orange. Thinking and tool output stay amber. This overrides Tern's Markdown colors setting while AMBER is on.

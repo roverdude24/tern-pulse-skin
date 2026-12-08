@@ -13,8 +13,9 @@ local CHOICES = {
 }
 local FALLBACK = "dark-gruvbox"
 
--- Installs the themes (into omp's themes folder, which Tern follows) and fonts (macOS user fonts) from the package,
--- replacing copies that differ, so `tern plugin install` is the whole setup. Once per VM.
+-- Installs the themes (into omp's themes folder, which Tern follows), the reply-pill extension (omp's extensions folder)
+-- and fonts (macOS user fonts) from the package, replacing copies that differ, so `tern plugin install` is the whole setup.
+-- Once per VM.
 local installed = false
 local function install(cx)
 	if installed then return end
@@ -34,6 +35,7 @@ local function install(cx)
 	end
 	local ok, err = pcall(function()
 		for _, name in tern.fs.list("themes") do copy("themes", omp .. "/themes", name) end
+		copy("omp", omp .. "/extensions", "pills.ts")
 		local fonts = home .. "/Library/Fonts"
 		if not tern.fs.exists(fonts) then return end
 		local added = false

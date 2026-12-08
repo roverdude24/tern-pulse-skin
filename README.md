@@ -26,10 +26,13 @@ On its first start the plugin copies its three themes into omp's themes folder (
 
 OFF goes back to the last non-PULSE dark theme you used. Keep Tern's Appearance on **Dark**: the skin follows the dark theme.
 
+**Replies:** each skin colours omp's answers apart from its body text: links, inline code, bold and headings. An agent writing `[[Done]]`, `[[Failed: 2 tests]]` or `[[Needs you]]` gets a coloured status pill with an icon (the [pi-emphasis](https://github.com/johnlindquist/pi-emphasis) vocabulary). The first start installs the pill extension into omp's extensions folder; turn on omp's **Extension Reply Renderers** setting once (`omp config set extensionRenderers.assistantText true`) and restart omp sessions.
+
 ## Limits
 
 - The toggle is four widget-bar widgets (`pulse-skin/amber`, `/lcars`, `/neon`, `/off`, added on first start; needs Tern 0.9.17 or later). They stay in the bottom bar: Tern gives plugins no top-bar slot, and drawing them up there meant covering the whole window, which blurred PDFs and web pages. With the widget bar turned off or the widgets removed (palette › Edit widgets…) they are hidden (the palette commands still work).
 - Media is never decorated: web blocks and file blocks showing a picture, animation, PDF or 3D model get no frame, corner marks or scanlines, and no skin paints scanlines over terminal panes, where video and pictures can play.
+- Pills are drawn only in Tern's omp chat. omp in a plain terminal shows `[[Done]]` as written, and copying a selection that holds a pill may copy it as a link.
 - Tern's renderer has no `text-shadow`, so the design's text glow is left out.
 - Colours a plugin hard-codes, such as Roost's folder badges, stay as they are.
 

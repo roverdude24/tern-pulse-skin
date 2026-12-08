@@ -46,6 +46,23 @@ body{background:var(--pk-bg-window)}
 /* Media stays clean: a web block's page and a PDF are native views (anything painted over one makes Tern show a blurred
    snapshot), and a file block showing a picture, animation or 3D model gets no frame, corner marks or scanlines over it. */
 .tn-stage .tn-pane:is(.web,:has(.ed-img,.ed-anim,.ed-mdl,.ed-ext))::after{display:none}
+/* Assistant replies: each skin sets --pk-md-link/code/strong (AMBER: cyan, green and cream phosphor duo).
+ Forced over Tern's Markdown colors setting, whose Plain default resets headings, code and bullets to the text colour. */
+[data-role^='omp.assistant'] > .sf-md{--omp-mdLink:var(--pk-md-link)!important;--omp-mdCode:var(--pk-md-code)!important;--omp-mdHeading:var(--pk-md-strong)!important;--omp-mdListBullet:var(--pk-accent)!important}
+[data-role^='omp.assistant'] > .sf-md .md :is(strong,h1,h2,h3,h4){color:var(--pk-md-strong)!important}
+[data-role^='omp.assistant'] > .sf-md .md :not(pre) > code{color:var(--pk-md-code)!important}
+[data-role^='omp.assistant'] > .sf-md .md ul:not(.tasks) > li::before{background:var(--pk-accent)!important}
+[data-role^='omp.assistant'] > .sf-md .md :is(a,.sf-link){color:var(--pk-md-link)!important;text-decoration:underline dotted var(--pk-md-link)!important}
+[data-role^='omp.assistant'] > .sf-md .md :is(a,.sf-link):hover{text-decoration:underline solid var(--pk-md-link)!important}
+/* Reply pills: omp/pills.ts draws [[Word]] as a link to #pill-<tone>; a skin may set --pk-pill-<tone>. */
+[data-role^='omp.assistant'] > .sf-md .md a[href^='#pill-'],[data-role^='omp.assistant'] > .sf-md .md a[href^='#pill-']:hover{--p:var(--pk-tx-3);display:inline-block;padding:0 7px;border-radius:999px;background:var(--p);color:var(--pk-bg-window)!important;text-decoration:none!important;font-weight:600;font-size:.92em;line-height:1.5;box-shadow:none}
+[data-role^='omp.assistant'] > .sf-md .md a[href='#pill-success']{--p:var(--pk-pill-success,var(--pk-success))}
+[data-role^='omp.assistant'] > .sf-md .md a[href='#pill-error']{--p:var(--pk-pill-error,var(--pk-danger))}
+[data-role^='omp.assistant'] > .sf-md .md a[href='#pill-warning']{--p:var(--pk-pill-warning,var(--pk-warning))}
+[data-role^='omp.assistant'] > .sf-md .md a[href='#pill-danger']{--p:var(--pk-pill-danger,var(--pk-danger))}
+[data-role^='omp.assistant'] > .sf-md .md a[href='#pill-mode']{--p:var(--pk-pill-mode,var(--pk-info))}
+[data-role^='omp.assistant'] > .sf-md .md a[href='#pill-owner']{--p:var(--pk-pill-owner,var(--pk-accent))}
+[data-role^='omp.assistant'] > .sf-md .md a[href='#pill-neutral']{background:transparent;color:var(--pk-tx-2)!important;box-shadow:inset 0 0 0 1px var(--pk-line-strong)}
 .tn-head{height:32px;background:var(--pk-hdr-bg);box-shadow:inset 0 calc(-1 * var(--pk-hdr-rule-w)) 0 var(--pk-hdr-rule);padding-left:14px;color:var(--pk-tx-3)}
 .tn-head .tn-title{font-family:var(--pk-f-label);text-transform:var(--pk-lbl-case);letter-spacing:var(--pk-lbl-track);font-weight:var(--pk-fw-label);font-size:11.5px;color:var(--pk-tx-3)}
 .tn-pane.on .tn-head .tn-title{color:var(--pk-hdr-tx)}
@@ -101,6 +118,12 @@ return {
 --pk-md-link:#5CD6FF;
 --pk-md-code:#A8E06A;
 --pk-md-strong:#FFE6B8;
+--pk-pill-success:#A8E06A;
+--pk-pill-error:#FF4A3D;
+--pk-pill-warning:#FFC870;
+--pk-pill-danger:#E88AD8;
+--pk-pill-mode:#5CD6FF;
+--pk-pill-owner:#6AAEFF;
 --pk-tab-bg:transparent;
 --pk-tab-tx:var(--pk-tx-3);
 --pk-tab-on-bg:var(--pk-bg-panel);
@@ -188,14 +211,6 @@ linear-gradient(var(--c),var(--c)) 100% 4px/9px 1px no-repeat,linear-gradient(va
 linear-gradient(var(--c),var(--c)) 0 calc(100% - 4px)/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) 4px 100%/1px 9px no-repeat,
 linear-gradient(var(--c),var(--c)) 100% calc(100% - 4px)/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) calc(100% - 4px) 100%/1px 9px no-repeat}
 .tn-head::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;pointer-events:none;background:repeating-linear-gradient(45deg,var(--pk-tx) 0 1px,transparent 1px 2px)}
-/* Assistant replies, phosphor duo: cyan links, green inline code, cream bold and headings, hot-orange bullets.
- Forced over Tern's Markdown colors setting, whose Plain default resets headings, code and bullets to the text colour. */
-[data-role^='omp.assistant'] > .sf-md{--omp-mdLink:var(--pk-md-link)!important;--omp-mdCode:var(--pk-md-code)!important;--omp-mdHeading:var(--pk-md-strong)!important;--omp-mdListBullet:var(--pk-accent)!important}
-[data-role^='omp.assistant'] > .sf-md .md :is(strong,h1,h2,h3,h4){color:var(--pk-md-strong)!important}
-[data-role^='omp.assistant'] > .sf-md .md :not(pre) > code{color:var(--pk-md-code)!important}
-[data-role^='omp.assistant'] > .sf-md .md ul:not(.tasks) > li::before{background:var(--pk-accent)!important}
-[data-role^='omp.assistant'] > .sf-md .md :is(a,.sf-link){color:var(--pk-md-link)!important;text-decoration:underline dotted var(--pk-md-link)!important}
-[data-role^='omp.assistant'] > .sf-md .md :is(a,.sf-link):hover{text-decoration:underline solid var(--pk-md-link)!important}
 ]==],
 	["dark-pulse-lcars"] = [==[html,html.glass,html.clear,html.solid{
 --pk-bg-window:#000000;
@@ -224,6 +239,12 @@ linear-gradient(var(--c),var(--c)) 100% calc(100% - 4px)/9px 1px no-repeat,linea
 --pk-warning:#FFCC66;
 --pk-danger:#FF6655;
 --pk-info:#9999FF;
+--pk-md-link:#99CCFF;
+--pk-md-code:#CC99CC;
+--pk-md-strong:#FFCC66;
+--pk-pill-danger:#CC99CC;
+--pk-pill-mode:#9999FF;
+--pk-pill-owner:#FF9966;
 --pk-peach:#FF9966;
 --pk-lilac:#CC99CC;
 --pk-salmon:#E8806E;
@@ -348,6 +369,12 @@ var(--pk-peri) calc(60% + 4px) 82%,transparent 82% calc(82% + 4px),var(--pk-salm
 --pk-warning:#FFC23D;
 --pk-danger:#FF4466;
 --pk-info:#39E5FF;
+--pk-md-link:#39E5FF;
+--pk-md-code:#6BFFAA;
+--pk-md-strong:#FFE27A;
+--pk-pill-danger:#FF4FD8;
+--pk-pill-mode:#39E5FF;
+--pk-pill-owner:#8A7CFF;
 --pk-green:#3CFF8F;
 --pk-cyan:#39E5FF;
 --pk-red:#FF4466;

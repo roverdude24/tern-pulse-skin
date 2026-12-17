@@ -81,9 +81,10 @@ body{background:var(--pk-bg-window)}
 .sf-tool.card{border-radius:var(--pk-r-md)!important;background:var(--pk-bg-panel-2)!important;box-shadow:inset 0 0 0 1px var(--pk-line)!important}
 
 /* Palette, menus, popovers, prefs */
-#pal .cmdk,.pf.sheet{background:var(--pk-bg-float)!important;box-shadow:0 0 0 1px var(--pk-line-strong)!important;border-radius:var(--pk-r-md)!important}
-#pal .ck-group{font-family:var(--pk-f-label);text-transform:var(--pk-lbl-case);letter-spacing:var(--pk-lbl-track);color:var(--pk-tx-label)}
-#pal .ck-item[aria-selected='true']{background:var(--pk-bg-row-hi)!important;box-shadow:inset 2px 0 0 var(--pk-accent)}
+/* #pick = pickers a plugin opens (cx:pick); anchored ones are clear glass, so the panel showed through. */
+:is(#pal,#pick,#thm) .cmdk,#pick .tn-pk,.pf.sheet{background:var(--pk-bg-float)!important;backdrop-filter:none!important;box-shadow:0 0 0 1px var(--pk-line-strong)!important;border-radius:var(--pk-r-md)!important}
+:is(#pal,#pick,#thm) .ck-group{font-family:var(--pk-f-label);text-transform:var(--pk-lbl-case);letter-spacing:var(--pk-lbl-track);color:var(--pk-tx-label)}
+:is(#pal,#pick,#thm) .ck-item[aria-selected='true']{background:var(--pk-bg-row-hi)!important;box-shadow:inset 2px 0 0 var(--pk-accent)}
 .icon-btn.on{color:var(--pk-accent-tx)!important}
 ]==]
 

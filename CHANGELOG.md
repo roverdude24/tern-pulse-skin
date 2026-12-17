@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- Lists a plugin opens (Roost's *Settle?* and *Find session*, the theme picker) get the skin's solid background. With the clear window material they were see-through glass, so the panel behind showed through.
+
 ## 0.1.5
 
 - Status pills in omp replies: `[[Done]]`, `[[Failed: 2 tests]]`, `[[Needs you]]` and the rest of the pi-emphasis vocabulary draw as coloured chips with icons, in all three skins. Needs omp's Extension Reply Renderers setting on; the first start installs the extension.
